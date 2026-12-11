@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $W$ be the Weyl group of a Kac–Moody group with simple reflections $S$, and let $v\\le w$ in the strong Bruhat order.",
+      "id": "weyl-systems",
+      "lean_fragment": "def wishpool_target_prop : Prop :=\n  ∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (v w : W),\n    elekCartanOrigin M → elekBruhatLE cs v w → elekIsHypercube cs v w →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The Coxeter matrix comes from an integral generalized Cartan matrix on a finite index set. The group itself may be infinite.",
+      "id": "cartan-origin",
+      "lean_fragment": "private def elekCartanExponent (a : ℤ) : ℕ :=\n  if a = 0 then 2 else if a = 1 then 3 else\n  if a = 2 then 4 else if a = 3 then 6 else 0\n\nprivate def elekCartanOrigin {S : Type} (M : CoxeterMatrix S) : Prop :=\n  Finite S ∧ ∃ A : Matrix S S ℤ,\n    (∀ i, A i i = 2) ∧\n    (∀ i j, i ≠ j →\n      A i j ≤ 0 ∧ (A i j = 0 ↔ A j i = 0) ∧\n        M i j = elekCartanExponent (A i j * A j i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $v\\le w$ in the strong Bruhat order.",
+      "id": "bruhat-comparability",
+      "lean_fragment": "private def elekRetained {S : Type} : List S → List Bool → List S\n  | [], _ => []\n  | _ :: _, [] => []\n  | i :: Q, b :: mask =>\n      if b then i :: elekRetained Q mask else elekRetained Q mask\n\nprivate def elekPositionalProduct {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (mask : List Bool) : W :=\n  cs.wordProd (elekRetained Q mask)\n\nprivate def elekMaskFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (u : W) (mask : List Bool) : Prop :=\n  mask.length = Q.length ∧ elekPositionalProduct cs Q mask = u\n\nprivate def elekBruhatLE {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (u w : W) : Prop :=\n  ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n    ∃ mask : List Bool, elekMaskFor cs Q u mask",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose that $[v,w]$ is a Boolean interval, meaning that it is order-isomorphic to the subsets of a finite set ordered by inclusion.",
+      "id": "boolean-interval",
+      "lean_fragment": "private def elekBruhatInterval {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) :=\n  {u : W // elekBruhatLE cs v u ∧ elekBruhatLE cs u w}\n\nprivate def elekIsHypercube {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) : Prop :=\n  ∃ n : ℕ, ∃ f : elekBruhatInterval cs v w ≃ Finset (Fin n),\n    ∀ x y, elekBruhatLE cs x.val y.val ↔ f x ⊆ f y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $x\\in W$ put $D(x)=\\{s\\in S:xs<x\\}$.",
+      "id": "right-descent",
+      "lean_fragment": "private def elekRightDescent {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (x : W) (i : S) : Prop :=\n  elekBruhatLE cs (x * cs.simple i) x ∧ x * cs.simple i ≠ x",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\exists s\\in D(w)\\setminus D(v))",
+      "id": "upper-only-descent",
+      "lean_fragment": "      (∃ i : S, elekRightDescent cs w i ∧ ¬ elekRightDescent cs v i) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "(\\exists s\\in D(w)\\cap D(v):\\ v\\not\\le ws).",
+      "id": "shared-descent-obstruction",
+      "lean_fragment": "      (∃ i : S, elekRightDescent cs w i ∧ elekRightDescent cs v i ∧\n        ¬ elekBruhatLE cs v (w * cs.simple i))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture as written includes singleton intervals. The preceding recursion treats $[e,e]$ as its terminal case, where $e$ is the group identity.",
+      "id": "singleton-boundary",
+      "lean_fragment": "private def elekIsHypercube {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) : Prop :=\n  ∃ n : ℕ, ∃ f : elekBruhatInterval cs v w ≃ Finset (Fin n),\n    ∀ x y, elekBruhatLE cs x.val y.val ↔ f x ⊆ f y",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-5a960dade52815f6f684a4c24eaf6dd7b8b38975",
+  "reading": {
+    "en": {
+      "contribution": "The target asks whether every Boolean Bruhat interval has either a descent of its upper endpoint absent at the lower endpoint or a common descent for which the lower endpoint fails to lie below the upper endpoint multiplied on the right by that reflection.",
+      "credit": "Balázs Elek posed the conjecture and reported checks in type A through rank five. The fixed Trureturing dossier later gave a rank two type B counterexample using the last letters of reduced expressions to determine right descents. The associated Lean theorem addresses Elek’s separate conjecture on Boolean intervals and magic words.",
+      "motivation": "Elek’s proposed recursion for constructing a magic word in a Boolean Bruhat interval needs one of two ways to shorten its upper endpoint by a simple reflection.",
+      "statement": "Let $W$ be the Weyl group of a Kac–Moody group with simple reflections $S$, and let $v\\le w$ in the strong Bruhat order. For $x\\in W$ put $D(x)=\\{s\\in S:xs<x\\}$. Suppose that $[v,w]$ is a Boolean interval, meaning that it is order-isomorphic to the subsets of a finite set ordered by inclusion.\n\nDoes at least one of the following alternatives always hold?\n$$\n(\\exists s\\in D(w)\\setminus D(v))\\ \\lor\\ \n(\\exists s\\in D(w)\\cap D(v):\\ v\\not\\le ws).\n$$",
+      "title": "Elek’s right descent alternative for Boolean Bruhat intervals"
+    },
+    "zh": {
+      "contribution": "冻结命题询问每个布尔 Bruhat 区间是否总有一个上端点独有的右下降反射，或有一个共同的右下降反射，使下端点在 Bruhat 序中不小于等于右乘该反射后的上端点。",
+      "credit": "Balázs Elek 提出这项猜想，并报告了 A 型至五阶的检查结果。固定的 Trureturing 档案随后利用约化词的末字母刻画右下降，给出秩二 B 型反例。关联的 Lean 定理处理 Elek 关于布尔区间与魔法词的另一项猜想。",
+      "motivation": "Elek 提出用递归为布尔 Bruhat 区间构造魔法词。递归需要找到一个能通过右乘缩短上端点的简单反射，并使两个步骤中的一个能够进行。",
+      "statement": "设 $W$ 是一个 Kac–Moody 群的 Weyl 群，$S$ 是其简单反射集合，且 $v\\le w$（按强 Bruhat 序比较）。对 $x\\in W$，定义右下降集 $D(x)=\\{s\\in S:xs<x\\}$。假设 $[v,w]$ 是布尔区间，即与某个有限集合的全体子集按包含关系构成的偏序集序同构。\n\n以下两种情形是否总有至少一种成立？\n$$\n(\\exists s\\in D(w)\\setminus D(v))\\ \\lor\\ \n(\\exists s\\in D(w)\\cap D(v):\\ v\\not\\le ws).\n$$",
+      "title": "Elek 关于布尔 Bruhat 区间的右下降二择猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-110004-3817-ElekBooleanBruhatDescentAlternative",
+  "review_scope": {
+    "boundary_cases": "The frozen reading includes dimension zero and records the identity interval as the recursion’s terminal case. The documented counterexample has distinct endpoints.",
+    "correspondence": {
+      "conclusion": "Either an upper descent is missing from the lower endpoint, or a common descent makes the lower endpoint fail to lie below the right-multiplied upper endpoint.",
+      "correspondence": "The target preserves the universal interval quantifier and the two independent existential witnesses in the disjunctive conclusion.",
+      "definitions": "The target encodes the Weyl domain by integral Cartan origin, strong Bruhat order by positional subwords of a reduced expression, Boolean intervals by subset-order isomorphism and right descents by strict decrease under right multiplication.",
+      "hypotheses": "Each Coxeter system is of the stated Cartan origin, the lower endpoint is below or equal to the upper endpoint, and the full interval is Boolean.",
+      "reviewer": "site-review-sOEen9YP1C-eogPMq65fVGb4Q9ZLj_VfWu7Ry2RCO00",
+      "scope": "The source is the independent recursive question in Elek’s second combinatorics subsection. The fixed written counterexample addresses that conjecture directly.",
+      "source_statement": "Balázs Elek asks for one of two right descent alternatives in Conjecture Three dot Nine on printed page nine of the first arXiv version."
+    },
+    "dependencies": "The target uses Mathlib Coxeter systems, reduced words and finite sets. The written deduction uses the standard last-letter characterization of right descents and the fixed Boolean interval witness.",
+    "domains": "The comparison is in a Weyl group of the stated finite-index integral Cartan origin. Infinite Weyl groups are allowed.",
+    "nonvacuity": "Comparable endpoints in the rank two type B witness give a four-element Boolean interval in the permitted Weyl domain.",
+    "preparer": "site-publication-5a960dade52815f6f684a4c24eaf6dd7b8b38975",
+    "reviewer": "site-review-sOEen9YP1C-eogPMq65fVGb4Q9ZLj_VfWu7Ry2RCO00",
+    "source_sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323",
+    "target_digest": "1da71b4836a91eef36504eb57855208b3a64e607d415a39e14968e8b8edd6c55"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Balázs Elek"
+    ],
+    "locator": "Section Three, Subsection Two, Conjecture Three dot Nine, printed page nine.",
+    "path": "README.md",
+    "prior_credit": "Balázs Elek posed the conjecture and reported checks in type A through rank five. The fixed Trureturing dossier uses the characterization of right descents by the last letter of a reduced word to deduce a rank two type B counterexample to this conjecture. The associated fixed Lean theorem refutes Conjecture Three dot Three.",
+    "revision": "5a960dade52815f6f684a4c24eaf6dd7b8b38975",
+    "sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323"
+  },
+  "source_digest": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323",
+  "sources": {
+    "README.md": {
+      "sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nprivate def elekCartanExponent (a : ℤ) : ℕ :=\n  if a = 0 then 2 else if a = 1 then 3 else\n  if a = 2 then 4 else if a = 3 then 6 else 0\n\nprivate def elekCartanOrigin {S : Type} (M : CoxeterMatrix S) : Prop :=\n  Finite S ∧ ∃ A : Matrix S S ℤ,\n    (∀ i, A i i = 2) ∧\n    (∀ i j, i ≠ j →\n      A i j ≤ 0 ∧ (A i j = 0 ↔ A j i = 0) ∧\n        M i j = elekCartanExponent (A i j * A j i))\n\nprivate def elekRetained {S : Type} : List S → List Bool → List S\n  | [], _ => []\n  | _ :: _, [] => []\n  | i :: Q, b :: mask =>\n      if b then i :: elekRetained Q mask else elekRetained Q mask\n\nprivate def elekPositionalProduct {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (mask : List Bool) : W :=\n  cs.wordProd (elekRetained Q mask)\n\nprivate def elekMaskFor {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (Q : List S) (u : W) (mask : List Bool) : Prop :=\n  mask.length = Q.length ∧ elekPositionalProduct cs Q mask = u\n\nprivate def elekBruhatLE {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (u w : W) : Prop :=\n  ∃ Q : List S, cs.IsReduced Q ∧ cs.wordProd Q = w ∧\n    ∃ mask : List Bool, elekMaskFor cs Q u mask\n\nprivate def elekBruhatInterval {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) :=\n  {u : W // elekBruhatLE cs v u ∧ elekBruhatLE cs u w}\n\nprivate def elekIsHypercube {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (v w : W) : Prop :=\n  ∃ n : ℕ, ∃ f : elekBruhatInterval cs v w ≃ Finset (Fin n),\n    ∀ x y, elekBruhatLE cs x.val y.val ↔ f x ⊆ f y\n\nprivate def elekRightDescent {S W : Type} [Group W] {M : CoxeterMatrix S}\n    (cs : CoxeterSystem M W) (x : W) (i : S) : Prop :=\n  elekBruhatLE cs (x * cs.simple i) x ∧ x * cs.simple i ≠ x\n\ndef wishpool_target_prop : Prop :=\n  ∀ (S : Type) (M : CoxeterMatrix S) (W : Type) [Group W]\n    (cs : CoxeterSystem M W) (v w : W),\n    elekCartanOrigin M → elekBruhatLE cs v w → elekIsHypercube cs v w →\n      (∃ i : S, elekRightDescent cs w i ∧ ¬ elekRightDescent cs v i) ∨\n      (∃ i : S, elekRightDescent cs w i ∧ elekRightDescent cs v i ∧\n        ¬ elekBruhatLE cs v (w * cs.simple i))\n",
+    "state": "preparing",
+    "target_digest": "1da71b4836a91eef36504eb57855208b3a64e607d415a39e14968e8b8edd6c55"
+  },
+  "target_id": "proposition"
+}
