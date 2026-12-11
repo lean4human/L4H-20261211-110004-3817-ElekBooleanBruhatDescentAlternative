@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "There is no bound on the group cardinality and the endpoint comparison allows equality.",
+      "clause": "weyl-systems",
+      "conclusion": "For every admissible system and Boolean interval, the consequent asks for the disjunction of the two descent witnesses.",
+      "definitions": "The Coxeter system supplies the simple reflections in the Weyl group attached to the permitted Cartan data.",
+      "dependencies": "The encoding uses the Coxeter-system interface in Mathlib. Its combinatorial statement needs no choices of torus or Borel subgroups.",
+      "hypotheses": "The Cartan-origin premise restricts the systems, and the two endpoint premises require comparability and a Boolean interval.",
+      "nonvacuity": "The identity singleton lies in the range, and the fixed type B example supplies a system with a positive-dimensional Boolean interval.",
+      "quantifiers": "The proposition quantifies over the simple index type, Coxeter matrix, group, Coxeter system and both elements of that group.",
+      "scope_and_credit": "This is the Weyl-group setting of Elek’s subsection on Richardson varieties, retained when he states the descent conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Allowing the infinite Coxeter exponent accommodates Kac–Moody Weyl groups beyond finite Weyl groups.",
+      "clause": "cartan-origin",
+      "conclusion": "This predicate limits the systems before the universal descent alternative is applied to their intervals.",
+      "definitions": "The diagonal entries are two, off-diagonal entries are nonpositive, and their zeros occur symmetrically. Off-diagonal products zero, one, two and three give orders two, three, four and six, and the remaining products encode infinity.",
+      "dependencies": "The exponent convention is Mathlib’s Coxeter-matrix convention. The Cartan-origin test agrees with the fixed dossier’s Weyl-domain definition.",
+      "hypotheses": "Finiteness applies to the set of simple indices and the matrix is integral. The group may be infinite.",
+      "nonvacuity": "The rank two type B Cartan data in the fixed dossier instantiate the predicate with a finite two-element index set.",
+      "quantifiers": "Each candidate matrix must admit an integral generalized Cartan matrix on the same finite set of simple indices.",
+      "scope_and_credit": "The source gives the Kac–Moody Weyl setting in subsection two point one. The frozen manuscript states explicitly the finite-index integral Cartan interpretation used in the fixed dossier.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Keeping every position witnesses comparison of an element with itself. The empty reduced word handles the identity.",
+      "clause": "bruhat-comparability",
+      "conclusion": "Applied to the two endpoints, this comparison is the premise that makes their full closed Bruhat interval meaningful.",
+      "definitions": "An equal-length Boolean mask retains its chosen letters in their original order. The ordered product must equal the lower element.",
+      "dependencies": "Mathlib supplies the reduced-word predicate and word product. The classical Coxeter subword criterion identifies this relation with strong Bruhat order.",
+      "hypotheses": "The word for the upper element must be reduced. The subword property and the deletion property give the same comparison if the retained word admits further shortening.",
+      "nonvacuity": "The fixed rank two witness has comparable endpoints by the same subword criterion.",
+      "quantifiers": "For any ordered pair of elements, the comparison asks for a reduced word for the upper element and a position mask for the lower element.",
+      "scope_and_credit": "The comparison matches the Bruhat order in Elek’s interval and the lifting property recalled immediately before the conjecture.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Dimension zero is permitted, and its subset lattice has one element.",
+      "clause": "boolean-interval",
+      "conclusion": "The order equivalence in both directions expresses a Boolean poset, including all interval elements and their comparisons.",
+      "definitions": "The interval subtype contains all elements between the two endpoints, and its model is the set of finite subsets of the finite index type ordered by inclusion.",
+      "dependencies": "The equivalence uses the defined strong Bruhat order on the subtype and the ordinary subset relation on finite sets.",
+      "hypotheses": "The target assumes both endpoint comparison and the Boolean condition before imposing either descent alternative.",
+      "nonvacuity": "The registered type B interval has four elements and realizes the Boolean lattice of dimension two.",
+      "quantifiers": "The definition requires a natural-number dimension and a bijection whose order equivalence holds for every pair of interval elements.",
+      "scope_and_credit": "Elek introduces hypercubes as subposets isomorphic to Boolean posets and assumes that property in Conjecture Three dot Nine.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The identity has an empty right descent set because no right multiplication by a simple reflection gives a strictly smaller element.",
+      "clause": "right-descent",
+      "conclusion": "The relation recovers membership in Elek’s right descent set for either endpoint of the interval.",
+      "definitions": "Membership requires that right multiplication by the corresponding simple reflection yield a Bruhat-smaller element, expressed by weak comparison and inequality.",
+      "dependencies": "The definition uses the group product, the simple-reflection map and the strong Bruhat comparison.",
+      "hypotheses": "The comparison is relative to the same Coxeter system and the simple index belongs to that system.",
+      "nonvacuity": "The fixed positive-dimensional counterexample has one common right descent, so the membership relation is exercised there.",
+      "quantifiers": "The definition takes any group element and one simple index. Each branch later quantifies over its own candidate index.",
+      "scope_and_credit": "The direction of multiplication and the strict comparison follow Elek’s definition at the start of the combinatorics section.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal descent sets make the first branch false, including when the endpoints coincide.",
+      "clause": "upper-only-descent",
+      "conclusion": "A simple reflection in the upper descent set but outside the lower descent set suffices for the first branch of the disjunction.",
+      "definitions": "Set difference becomes a conjunction of descent membership at the upper endpoint and negated descent membership at the lower endpoint.",
+      "dependencies": "The branch uses the right descent relation. The lifting property explains the recursive step without adding another hypothesis to this branch.",
+      "hypotheses": "The common premises are the Weyl setting, comparable endpoints and the Boolean condition. Within this branch the witness must be an upper descent.",
+      "nonvacuity": "In the fixed type B witness both endpoint descent sets are the same singleton, so the first branch is false.",
+      "quantifiers": "The first branch asks for one simple index, which may depend on the system and the interval.",
+      "scope_and_credit": "This is Elek’s first alternative on page nine, the condition underlying the preceding lemma and the first recursive step.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The equal-endpoint case remains in scope. For the identity singleton there are no common descents to witness this branch.",
+      "clause": "shared-descent-obstruction",
+      "conclusion": "A common descent with this failed comparison suffices for the second branch. The two branches together form an inclusive disjunction.",
+      "definitions": "The two descent memberships represent set intersection. Negation applies to the lower endpoint being below or equal to the upper endpoint multiplied on the right.",
+      "dependencies": "Elek’s equivalence with descent at every interval element is in Lemma Three dot Six. The target uses the original direct noncomparison condition.",
+      "hypotheses": "The ambient premises are Weyl origin, comparable endpoints and Boolean interval. The second branch imposes no hypothesis that the first branch has failed.",
+      "nonvacuity": "The fixed type B deduction identifies the only common descent and shows that the forbidden comparison actually holds.",
+      "quantifiers": "One simple index must simultaneously satisfy descent at both endpoints and the failure of comparison after right multiplication of the upper endpoint.",
+      "scope_and_credit": "The second alternative is from Elek’s Conjecture Three dot Nine. The later Trureturing dossier attributes the failure of that exact alternative to its rank two example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both branches fail for the identity singleton. The later rank two counterexample has distinct endpoints, so it also addresses the reading that exempts the terminal interval.",
+      "clause": "singleton-boundary",
+      "conclusion": "The frozen statement applies the same inclusive disjunction to all qualifying intervals, including the literal singleton case.",
+      "definitions": "The Boolean condition permits the zero-dimensional subset lattice, which models any singleton interval.",
+      "dependencies": "Reflexivity of the subword comparison and the one-element subset lattice at dimension zero account for the terminal interval.",
+      "hypotheses": "The conjecture as printed places no strict-comparison premise on the endpoints. The recursive description identifies the identity singleton as the terminal case.",
+      "nonvacuity": "The identity singleton satisfies the comparability and Boolean premises, and the written rank two witness also meets both premises.",
+      "quantifiers": "Comparable endpoints are universally quantified with equality permitted, and the dimension ranges over all natural numbers.",
+      "scope_and_credit": "The boundary records Elek’s printed quantifier and surrounding recursion. The distinct-endpoint counterexample is the separate deduction in the fixed Trureturing dossier.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "97e71a146ef859b2bc71188d4b6092978d3ae5eafc1ebb3e9f19bebb3e28e98a",
+  "repository": "lean4human/L4H-20261211-110004-3817-ElekBooleanBruhatDescentAlternative",
+  "reviewer_operation": "site-review-sOEen9YP1C-eogPMq65fVGb4Q9ZLj_VfWu7Ry2RCO00",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared Elek’s first arXiv version at the introduction and the Weyl-group, right-descent, and recursion passages with the frozen manuscript and target. The clauses cover the Cartan domain, strong Bruhat order, comparability, the full Boolean interval, strict right descents, both existential branches and the singleton boundary. The source places no strict comparison on the endpoints, and the two branches appear together as a disjunction. The fixed dossier’s written rank two counterexample addresses this statement, and its Lean endpoint is for the separate biconditional about Boolean intervals and magic words.",
+  "source_digest": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323",
+  "target_id": "proposition"
+}

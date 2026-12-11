@@ -24,6 +24,30 @@
           "value": "这项猜想问的是，布尔 Bruhat 区间是否总能提供一个右下降反射，使 Elek 的魔法词构造可以采用两个递归步骤中的一个。"
         }
       },
+      "review": {
+        "boundary_cases": "The frozen reading includes dimension zero and records the identity interval as the recursion’s terminal case. The documented counterexample has distinct endpoints.",
+        "correspondence": {
+          "conclusion": "Either an upper descent is missing from the lower endpoint, or a common descent makes the lower endpoint fail to lie below the right-multiplied upper endpoint.",
+          "correspondence": "The target preserves the universal interval quantifier and the two independent existential witnesses in the disjunctive conclusion.",
+          "definitions": "The target encodes the Weyl domain by integral Cartan origin, strong Bruhat order by positional subwords of a reduced expression, Boolean intervals by subset-order isomorphism and right descents by strict decrease under right multiplication.",
+          "hypotheses": "Each Coxeter system is of the stated Cartan origin, the lower endpoint is below or equal to the upper endpoint, and the full interval is Boolean.",
+          "reviewer": "site-review-sOEen9YP1C-eogPMq65fVGb4Q9ZLj_VfWu7Ry2RCO00",
+          "scope": "The source is the independent recursive question in Elek’s second combinatorics subsection. The fixed written counterexample addresses that conjecture directly.",
+          "source_statement": "Balázs Elek asks for one of two right descent alternatives in Conjecture Three dot Nine on printed page nine of the first arXiv version."
+        },
+        "dependencies": "The target uses Mathlib Coxeter systems, reduced words and finite sets. The written deduction uses the standard last-letter characterization of right descents and the fixed Boolean interval witness.",
+        "domains": "The comparison is in a Weyl group of the stated finite-index integral Cartan origin. Infinite Weyl groups are allowed.",
+        "evidence": {
+          "audit_sha256": "e8125e688f352b3eacc1e01008841e90c36824c77e5c89e929517564f33f887b",
+          "owner_pull_request": 1,
+          "proposal_sha256": "97e71a146ef859b2bc71188d4b6092978d3ae5eafc1ebb3e9f19bebb3e28e98a"
+        },
+        "nonvacuity": "Comparable endpoints in the rank two type B witness give a four-element Boolean interval in the permitted Weyl domain.",
+        "preparer": "site-publication-5a960dade52815f6f684a4c24eaf6dd7b8b38975",
+        "reviewer": "site-review-sOEen9YP1C-eogPMq65fVGb4Q9ZLj_VfWu7Ry2RCO00",
+        "source_sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323",
+        "target_digest": "1da71b4836a91eef36504eb57855208b3a64e607d415a39e14968e8b8edd6c55"
+      },
       "source": {
         "authors": [
           "Balázs Elek"
@@ -34,7 +58,7 @@
         "revision": "5a960dade52815f6f684a4c24eaf6dd7b8b38975",
         "sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "1da71b4836a91eef36504eb57855208b3a64e607d415a39e14968e8b8edd6c55"
     }
   }
