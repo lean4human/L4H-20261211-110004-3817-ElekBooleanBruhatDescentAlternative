@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-110004-3817-ElekBooleanBruhatDescentAlternative",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $W$ be the Weyl group of a Kac–Moody group with simple reflections $S$, and let $v\\le w$ in the strong Bruhat order. For $x\\in W$ put $D(x)=\\{s\\in S:xs<x\\}$. Suppose that $[v,w]$ is a Boolean interval, meaning that it is order-isomorphic to the subsets of a finite set ordered by inclusion.\n\nDoes at least one of the following alternatives always hold?\n$$\n(\\exists s\\in D(w)\\setminus D(v))\\ \\lor\\ \n(\\exists s\\in D(w)\\cap D(v):\\ v\\not\\le ws).\n$$",
+          "title": "Elek’s right descent alternative for Boolean Bruhat intervals",
+          "value": "The alternative asks whether a Boolean Bruhat interval always supplies a right descent for one of the two recursive steps in Elek’s proposed construction of magic words."
+        },
+        "zh": {
+          "statement": "设 $W$ 是一个 Kac–Moody 群的 Weyl 群，$S$ 是其简单反射集合，且 $v\\le w$（按强 Bruhat 序比较）。对 $x\\in W$，定义右下降集 $D(x)=\\{s\\in S:xs<x\\}$。假设 $[v,w]$ 是布尔区间，即与某个有限集合的全体子集按包含关系构成的偏序集序同构。\n\n以下两种情形是否总有至少一种成立？\n$$\n(\\exists s\\in D(w)\\setminus D(v))\\ \\lor\\ \n(\\exists s\\in D(w)\\cap D(v):\\ v\\not\\le ws).\n$$",
+          "title": "Elek 关于布尔 Bruhat 区间的右下降二择猜想",
+          "value": "这项猜想问的是，布尔 Bruhat 区间是否总能提供一个右下降反射，使 Elek 的魔法词构造可以采用两个递归步骤中的一个。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Balázs Elek"
+        ],
+        "locator": "Section Three, Subsection Two, Conjecture Three dot Nine, printed page nine.",
+        "path": "README.md",
+        "prior_credit": "Balázs Elek posed the conjecture and reported checks in type A through rank five. The fixed Trureturing dossier uses the characterization of right descents by the last letter of a reduced word to deduce a rank two type B counterexample to this conjecture. The associated fixed Lean theorem refutes Conjecture Three dot Three.",
+        "revision": "5a960dade52815f6f684a4c24eaf6dd7b8b38975",
+        "sha256": "2b3506db85c97c88b4c3906d7e23afda46ff23b56e9c9b1bbb89bdf386ae7323"
+      },
+      "state": "preparing",
+      "target_digest": "1da71b4836a91eef36504eb57855208b3a64e607d415a39e14968e8b8edd6c55"
+    }
+  }
 }
